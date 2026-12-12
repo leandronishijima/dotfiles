@@ -16,6 +16,8 @@ rex.bind("ctrl+b>s", "client.settings") -- settings
 rex.bind("ctrl+b>shift+s", "client.config.reload") -- reload_config
 rex.bind("ctrl+b>g", "pane.go_to") -- goto
 rex.bind("ctrl+b>b", "client.sidebar.toggle") -- toggle_sidebar
+rex.bind("ctrl+b>a", "client.sidebar.activity.toggle") -- agents and their status
+rex.bind("ctrl+b>shift+a", "client.sidebar.activity.by_priority")
 
 -- Workspaces -> sessions
 rex.bind("ctrl+b>w", "session.switch") -- workspace_picker
