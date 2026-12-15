@@ -29,7 +29,25 @@ rex.bind("ctrl+b>c", "client.tab.new") -- new_tab
 rex.bind("ctrl+b>shift+r", "client.tab.rename") -- rename_tab
 rex.bind("ctrl+b>p", "client.tab.previous") -- previous_tab
 rex.bind("ctrl+b>n", "client.tab.next") -- next_tab
-rex.bind("ctrl+b>shift+x", "client.tab.close") -- close_tab
+-- Rex has no "confirm before close" setting, so ask through the palette first.
+rex.action({
+	name = "confirm_close_tab",
+	title = "Close Tab (Ask First)",
+	run = function()
+		local answer = rex.ui.pick({
+			title = "Close this tab?",
+			items = {
+				{ id = "no", title = "Keep open" },
+				{ id = "yes", title = "Close tab" },
+			},
+		})
+		if answer == "yes" then
+			rex.client.queue("client.tab.close")
+		end
+	end,
+})
+rex.bind("ctrl+b>shift+x", "confirm_close_tab") -- close_tab
+rex.bind("alt+cmd+w", "confirm_close_tab") -- Rex's default Close Tab shortcut
 for i = 1, 9 do -- switch_tab (prefix+1..9)
 	rex.bind("ctrl+b>" .. i, "client.tab.goto", { index = i })
 end
@@ -41,6 +59,10 @@ rex.bind("ctrl+b>h", "pane.focus", { direction = "left" }) -- focus_pane_*
 rex.bind("ctrl+b>j", "pane.focus", { direction = "down" })
 rex.bind("ctrl+b>k", "pane.focus", { direction = "up" })
 rex.bind("ctrl+b>l", "pane.focus", { direction = "right" })
+rex.bind("ctrl+b>shift+h", "pane.move", { direction = "left" }) -- move pane
+rex.bind("ctrl+b>shift+j", "pane.move", { direction = "down" })
+rex.bind("ctrl+b>shift+k", "pane.move", { direction = "up" })
+rex.bind("ctrl+b>shift+l", "pane.move", { direction = "right" })
 rex.bind("ctrl+b>tab", "pane.focus_next") -- cycle_pane_next
 rex.bind("ctrl+b>shift+tab", "pane.focus_previous") -- cycle_pane_previous
 rex.bind("ctrl+b>v", "pane.split", { direction = "right" }) -- split_vertical
